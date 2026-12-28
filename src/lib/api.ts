@@ -18,6 +18,11 @@ export function setAuth(token: string, user: unknown) {
   localStorage.setItem(USER_KEY, JSON.stringify(user));
 }
 
+/** Where each kind of user starts after signing in. */
+export function homePath(user: any): "/family" | "/dashboard" {
+  return user?.role === "family" ? "/family" : "/dashboard";
+}
+
 export function clearAuth() {
   localStorage.removeItem(TOKEN_KEY);
   localStorage.removeItem(USER_KEY);
@@ -58,7 +63,14 @@ export async function login(email: string, password: string) {
   const form = new URLSearchParams({ username: email, password });   // the backend expects form fields
   const { access_token } = await apiFetch("/auth/login", { method: "POST", body: form });
   localStorage.setItem(TOKEN_KEY, access_token);
-  const user = await apiFetch("/auth/me");
+  let user = await apiFetch("/auth/me");
+  const chosen = localStorage.getItem("ayura_lang_new");   // language picked before signing in
+  if (chosen && chosen !== user.language) {
+    user = await apiFetch("/auth/me", { method: "PUT", body: JSON.stringify({ language: chosen }) });
+  }
+  localStorage.removeItem("ayura_lang_new");
+  localStorage.setItem("ayura_lang", user.language);
+  window.dispatchEvent(new Event("ayura-lang"));
   setAuth(access_token, user);
   return user;
 }

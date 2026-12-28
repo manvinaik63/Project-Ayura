@@ -12,7 +12,9 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AssistantRouteImport } from './routes/assistant'
 import { Route as CaretakerRouteImport } from './routes/caretaker'
+import { Route as CheckinRouteImport } from './routes/checkin'
 import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as FamilyRouteImport } from './routes/family'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as MetricsRouteImport } from './routes/metrics'
 import { Route as NotificationsRouteImport } from './routes/notifications'
@@ -35,9 +37,19 @@ const CaretakerRoute = CaretakerRouteImport.update({
   path: '/caretaker',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CheckinRoute = CheckinRouteImport.update({
+  id: '/checkin',
+  path: '/checkin',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DashboardRoute = DashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FamilyRoute = FamilyRouteImport.update({
+  id: '/family',
+  path: '/family',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LoginRoute = LoginRouteImport.update({
@@ -75,7 +87,9 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/assistant': typeof AssistantRoute
   '/caretaker': typeof CaretakerRoute
+  '/checkin': typeof CheckinRoute
   '/dashboard': typeof DashboardRoute
+  '/family': typeof FamilyRoute
   '/login': typeof LoginRoute
   '/metrics': typeof MetricsRoute
   '/notifications': typeof NotificationsRoute
@@ -87,7 +101,9 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/assistant': typeof AssistantRoute
   '/caretaker': typeof CaretakerRoute
+  '/checkin': typeof CheckinRoute
   '/dashboard': typeof DashboardRoute
+  '/family': typeof FamilyRoute
   '/login': typeof LoginRoute
   '/metrics': typeof MetricsRoute
   '/notifications': typeof NotificationsRoute
@@ -100,7 +116,9 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/assistant': typeof AssistantRoute
   '/caretaker': typeof CaretakerRoute
+  '/checkin': typeof CheckinRoute
   '/dashboard': typeof DashboardRoute
+  '/family': typeof FamilyRoute
   '/login': typeof LoginRoute
   '/metrics': typeof MetricsRoute
   '/notifications': typeof NotificationsRoute
@@ -114,7 +132,9 @@ export interface FileRouteTypes {
     | '/'
     | '/assistant'
     | '/caretaker'
+    | '/checkin'
     | '/dashboard'
+    | '/family'
     | '/login'
     | '/metrics'
     | '/notifications'
@@ -126,7 +146,9 @@ export interface FileRouteTypes {
     | '/'
     | '/assistant'
     | '/caretaker'
+    | '/checkin'
     | '/dashboard'
+    | '/family'
     | '/login'
     | '/metrics'
     | '/notifications'
@@ -138,7 +160,9 @@ export interface FileRouteTypes {
     | '/'
     | '/assistant'
     | '/caretaker'
+    | '/checkin'
     | '/dashboard'
+    | '/family'
     | '/login'
     | '/metrics'
     | '/notifications'
@@ -151,7 +175,9 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AssistantRoute: typeof AssistantRoute
   CaretakerRoute: typeof CaretakerRoute
+  CheckinRoute: typeof CheckinRoute
   DashboardRoute: typeof DashboardRoute
+  FamilyRoute: typeof FamilyRoute
   LoginRoute: typeof LoginRoute
   MetricsRoute: typeof MetricsRoute
   NotificationsRoute: typeof NotificationsRoute
@@ -183,11 +209,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CaretakerRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/checkin': {
+      id: '/checkin'
+      path: '/checkin'
+      fullPath: '/checkin'
+      preLoaderRoute: typeof CheckinRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/dashboard': {
       id: '/dashboard'
       path: '/dashboard'
       fullPath: '/dashboard'
       preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/family': {
+      id: '/family'
+      path: '/family'
+      fullPath: '/family'
+      preLoaderRoute: typeof FamilyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/login': {
@@ -239,7 +279,9 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AssistantRoute: AssistantRoute,
   CaretakerRoute: CaretakerRoute,
+  CheckinRoute: CheckinRoute,
   DashboardRoute: DashboardRoute,
+  FamilyRoute: FamilyRoute,
   LoginRoute: LoginRoute,
   MetricsRoute: MetricsRoute,
   NotificationsRoute: NotificationsRoute,
