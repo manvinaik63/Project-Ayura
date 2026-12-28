@@ -18,11 +18,11 @@ function Metrics() {
         <AppShell title="How accurate is AYURA?">
             <div className="grid gap-4 sm:grid-cols-2">
                 <div className="rounded-2xl border border-border bg-card p-6 shadow-card">
-                    <div className="text-sm text-muted-foreground">Reading values from PDF reports</div>
+                    <div className="text-sm text-muted-foreground">Reading values from PDF reports (30 sample reports made for testing)</div>
                     <div className="mt-2 text-4xl font-bold">100%</div>
                 </div>
                 <div className="rounded-2xl border border-border bg-card p-6 shadow-card">
-                    <div className="text-sm text-muted-foreground">Reading values from photos of reports</div>
+                    <div className="text-sm text-muted-foreground">Reading values from photos (the same 30 sample reports)</div>
                     <div className="mt-2 text-4xl font-bold">99.6%</div>
                 </div>
             </div>
